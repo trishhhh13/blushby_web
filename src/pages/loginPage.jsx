@@ -162,7 +162,7 @@ export default function LoginPage() {
       <section className="login-card" aria-labelledby="login-heading">
         <header className="login-header">
           <div className="login-logo-wrap">
-            <img src="/icon.jpg" alt="Blushby logo" className="login-logo" />
+            <img src="/icon.png" alt="Blushby logo" className="login-logo" />
           </div>
           <h1 id="login-heading" className="login-title">
             {isSignUp ? 'Create your account' : 'Welcome to Blushby'}
