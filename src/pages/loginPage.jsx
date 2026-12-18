@@ -24,7 +24,7 @@ function saveToken(token, remember) {
   }
 }
 
-export default function LoginPage() {
+export default function LoginPage({ onNavigate }) {
   const [isSignUp, setIsSignUp] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -404,6 +404,36 @@ export default function LoginPage() {
           >
             {isSignUp ? 'Sign in' : 'Sign up'}
           </button>
+        </p>
+
+        <p className="login-legal">
+          By continuing, you agree to our{' '}
+          <a
+            href="/terms-and-conditions"
+            className="login-link-btn"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault()
+                onNavigate('/terms-and-conditions')
+              }
+            }}
+          >
+            Terms &amp; Conditions
+          </a>{' '}
+          and{' '}
+          <a
+            href="/privacy-policy"
+            className="login-link-btn"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault()
+                onNavigate('/privacy-policy')
+              }
+            }}
+          >
+            Privacy Policy
+          </a>
+          .
         </p>
       </section>
     </main>

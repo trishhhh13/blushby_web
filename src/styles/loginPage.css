@@ -308,6 +308,19 @@
   color: var(--text-secondary);
 }
 
+.login-legal {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.login-legal a.login-link-btn {
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
 @media (max-width: 480px) {
   .login-card {
     padding: 28px 20px 24px;
