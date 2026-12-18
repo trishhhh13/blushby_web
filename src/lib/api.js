@@ -55,3 +55,12 @@ export function fetchCurrentUser(accessToken) {
   })
 }
 
+export function deleteCurrentUser(accessToken) {
+  return request('/api/v1/users/me', {
+    method: 'DELETE',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  })
+}
+

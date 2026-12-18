@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AppleIcon, EyeIcon, GoogleIcon } from '../components/icons/authIcons'
-import { fetchCurrentUser, loginUser, signupUser } from '../lib/api'
+import { deleteCurrentUser, fetchCurrentUser, loginUser, signupUser } from '../lib/api'
 import '../styles/loginPage.css'
 
 const TOKEN_STORAGE_KEY = 'blushby_access_token'
@@ -147,6 +147,30 @@ export default function LoginPage({ onNavigate }) {
     setFeedback({ type: 'success', message: 'Signed out.' })
   }
 
+  const handleDeleteAccount = async () => {
+    const token = getStoredToken()
+    if (!token) return
+    if (!window.confirm('Are you sure you want to permanently delete your account?')) {
+      return
+    }
+
+    setIsSubmitting(true)
+    setFeedback(null)
+    try {
+      await deleteCurrentUser(token)
+      saveToken('', true)
+      setCurrentUser(null)
+      setFeedback({ type: 'success', message: 'Your account has been deleted.' })
+    } catch (error) {
+      setFeedback({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'Failed to delete account.',
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   const handleSocialClick = (provider) => {
     setFeedback({
       type: 'success',
@@ -191,8 +215,17 @@ export default function LoginPage({ onNavigate }) {
               {currentUser.email} · {currentUser.gender}, {currentUser.age}
               {currentUser.country ? ` · ${currentUser.country}` : ''}
             </div>
-            <button type="button" className="login-submit" onClick={handleSignOut}>
+            <button type="button" className="login-submit" onClick={handleSignOut} disabled={isSubmitting}>
               Sign out
+            </button>
+            <button
+              type="button"
+              className="login-social-btn"
+              onClick={handleDeleteAccount}
+              disabled={isSubmitting}
+              style={{ color: '#991b1b', borderColor: '#fecaca' }}
+            >
+              {isSubmitting ? 'Deleting...' : 'Delete account'}
             </button>
           </div>
         ) : (
